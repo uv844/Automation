@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("EDITOR")
+  status       String   @default("ACTIVE")
+  lastActiveAt DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Task {
+  id                       String   @id @default(cuid())
+  taskId                   String   @unique
+  topicTitle               String
+  facultyName              String
+  videoFilePathOrDriveLink String
+  publishDateTime          String
+  additionalNotes          String   @default("")
+  stage                    String   @default("QUEUED")
+  thumbnailUrl             String?
+  youtubeStudioUrl          String?
+  revisionRound            Int      @default(1)
+  errorMessage             String?
+  logs                     String   @default("[]")
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+}
+
+model Channel {
+  id                   String   @id @default(cuid())
+  name                 String
+  channelId            String
+  n8nCredentialId      String
+  isActive             Boolean  @default(false)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model StudioSettings {
+  id                       String   @id @default("studio")
+  facultyPhotosFolderId    String   @default("")
+  temporaryDraftsFolderId  String   @default("")
+  defaultVideoSourceFolderId String  @default("")
+  approverNotificationEmail String  @default("")
+  updatedAt                DateTime @updatedAt
+}
